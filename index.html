@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Important Message</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ff4d6d,#ff8fab,#ffc2d1);
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+overflow:hidden;
+color:white;
+text-align:center;
+}
+
+.screen{
+position:absolute;
+width:100%;
+height:100%;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+padding:20px;
+opacity:0;
+pointer-events:none;
+transition:opacity .6s ease;
+}
+
+.screen.active{
+opacity:1;
+pointer-events:auto;
+}
+
+h1{
+font-size:2.2rem;
+margin-bottom:20px;
+}
+
+p{
+font-size:1.2rem;
+max-width:420px;
+margin-bottom:30px;
+line-height:1.5;
+}
+
+button{
+background:white;
+color:#ff4d6d;
+border:none;
+padding:14px 22px;
+border-radius:30px;
+font-size:1rem;
+margin:10px;
+cursor:pointer;
+transition:transform .25s ease, box-shadow .25s ease;
+}
+
+button:active{
+transform:scale(.92);
+}
+
+button:hover{
+box-shadow:0 6px 20px rgba(0,0,0,0.25);
+}
+
+.news{
+font-size:1rem;
+letter-spacing:2px;
+margin-bottom:10px;
+}
+
+.bigSorry{
+font-size:3rem;
+font-weight:700;
+animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+0%{transform:scale(1)}
+50%{transform:scale(1.15)}
+100%{transform:scale(1)}
+}
+
+.heart,.emoji{
+position:absolute;
+font-size:26px;
+animation:fall linear forwards;
+}
+
+@keyframes fall{
+0%{transform:translateY(-10vh);opacity:1;}
+100%{transform:translateY(110vh);opacity:0;}
+}
+
+/* loading bar */
+
+.loader{
+width:80%;
+max-width:320px;
+height:14px;
+background:rgba(255,255,255,.3);
+border-radius:20px;
+overflow:hidden;
+margin-top:20px;
+}
+
+.bar{
+height:100%;
+width:0%;
+background:white;
+transition:width 3s linear;
+border-radius:20px;
+}
+
+.moveBtn{
+position:relative;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- SCREEN 1 -->
+<div class="screen active" id="s1">
+<div class="news">🚨 BREAKING NEWS 🚨</div>
+<h1>Important Report</h1>
+<p>Local boy <b>Nihit</b> has reportedly messed up and is now extremely sorry.</p>
+<button onclick="next('s2')">Open Investigation</button>
+</div>
+
+<!-- SCREEN 2 -->
+<div class="screen" id="s2">
+<h1>Investigation</h1>
+<p>Who is responsible for this situation?</p>
+<button onclick="next('s3')">Nihit</button>
+<button onclick="next('s3')">Definitely Nihit</button>
+<button onclick="next('s3')">100% Nihit</button>
+</div>
+
+<!-- SCREEN 3 -->
+<div class="screen" id="s3">
+<h1>Final Question</h1>
+<p>What should the suspect do now?</p>
+<button onclick="next('s4')">Apologize</button>
+<button onclick="next('s4')">Apologize properly</button>
+<button onclick="next('s4')">Apologize 57 times</button>
+</div>
+
+<!-- SCREEN 4 -->
+<div class="screen" id="s4">
+<h1>⚙️ Shanvi Forgiveness System</h1>
+<p>Select an action.</p>
+
+<button class="moveBtn" ontouchstart="run(this)" onmouseover="run(this)">Stay Mad</button>
+<button class="moveBtn" ontouchstart="run(this)" onmouseover="run(this)">Stay Mad Longer</button>
+<button class="moveBtn" ontouchstart="run(this)" onmouseover="run(this)">Stay Mad Forever</button>
+
+<br>
+
+<button onclick="startForgiveness()">Forgive Nihit</button>
+</div>
+
+<!-- SCREEN 5 LOADING -->
+<div class="screen" id="s5">
+<h1>Processing Forgiveness...</h1>
+<p>Please wait while the system verifies Nihit's apology.</p>
+
+<div class="loader">
+<div class="bar" id="bar"></div>
+</div>
+</div>
+
+<!-- SCREEN 6 FINAL -->
+<div class="screen" id="s6">
+<div class="bigSorry">SORRYYYYY</div>
+<p style="margin-top:20px;font-size:1.3rem;">Sorry Shanvi pleaseeeee 🥺</p>
+</div>
+
+<script>
+
+function next(id){
+document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+}
+
+/* RUNNING BUTTONS */
+
+function run(btn){
+let x=(Math.random()*260)-130;
+let y=(Math.random()*160)-80;
+btn.style.transform=`translate(${x}px,${y}px)`;
+}
+
+/* FORGIVENESS LOADING */
+
+function startForgiveness(){
+next("s5");
+
+let bar=document.getElementById("bar");
+setTimeout(()=>{bar.style.width="100%"},100);
+
+setTimeout(()=>{
+next("s6");
+storm();
+},3200);
+}
+
+/* EMOJI CHAOS */
+
+function storm(){
+
+let emojis=["❤️","🥺","💖","✨","😭","💗"];
+
+for(let i=0;i<120;i++){
+
+let e=document.createElement("div");
+e.className="emoji";
+e.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+
+e.style.left=Math.random()*100+"vw";
+e.style.animationDuration=(Math.random()*2+3)+"s";
+
+document.body.appendChild(e);
+
+setTimeout(()=>e.remove(),5000);
+}
+
+}
+
+</script>
+
+</body>
+</html>
